@@ -1,0 +1,15 @@
+---
+- name: MY first ansible playbook
+  hosts: managed_nodes
+  become: yes
+ 
+  tasks:
+    - name: Install httpd
+      dnf:
+        name: httpd
+        state: present
+    - name: start httpd service
+      service:
+        name: httpd
+        state: started
+        enabled: yes
